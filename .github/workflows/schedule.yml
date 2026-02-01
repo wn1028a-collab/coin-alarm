@@ -1,0 +1,27 @@
+name: Daily Check
+
+on:
+  schedule:
+    # UTC 14:20 = 한국 23:20
+    # UTC 14:50 = 한국 23:50
+    # 월~금(1-5) 실행
+    - cron: '20 14 * * 1-5'
+    - cron: '50 14 * * 1-5'
+  workflow_dispatch: # 수동 실행 버튼
+
+jobs:
+  run-bot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.9'
+      - name: Install libraries
+        run: pip install yfinance requests pandas
+      - name: Run script
+        env:
+          MY_TOKEN: ${{ secrets.MY_TOKEN }}
+          MY_ID: ${{ secrets.MY_ID }}
+        run: python main.py
